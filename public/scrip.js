@@ -5,11 +5,15 @@
   const I18N = {
     pt: {
       brandSub: 'Meu cell, minha mola',
+      heroChip: 'MOÇAMBIQUE • +258',
       welcomeTitle: 'Empréstimos Rápidos e-Mola',
-      welcomeSubtitle: 'Moçambique • Números activos 86 / 87',
+      welcomeSubtitle: 'Aprovação rápida para números activos 86 e 87.',
       noticeTitle: 'AVISO IMPORTANTE',
       noticeBody:
         'Verifique os seus dados antes de submeter. Use um número e-Mola válido (86 ou 87) para evitar atrasos.',
+      pillInstant: 'Crédito Rápido',
+      pillZeroBranch: 'Sem Fila',
+      pillSecure: 'Seguro',
       startBtn: 'COMEÇAR →',
       backBtn: '← Voltar',
       prevBtn: '← Anterior',
@@ -53,11 +57,15 @@
     },
     en: {
       brandSub: 'My phone, my mola',
+      heroChip: 'MOZAMBIQUE • +258',
       welcomeTitle: 'Fast e-Mola Loans',
-      welcomeSubtitle: 'Mozambique • Active 86 / 87 numbers',
+      welcomeSubtitle: 'Fast approval for active 86 and 87 numbers.',
       noticeTitle: 'IMPORTANT NOTICE',
       noticeBody:
         'Review your details before submitting. Use a valid e-Mola number (86 or 87) to avoid delays.',
+      pillInstant: 'Instant Credit',
+      pillZeroBranch: 'No Queue',
+      pillSecure: 'Secure',
       startBtn: 'START →',
       backBtn: '← Back',
       prevBtn: '← Previous',
@@ -131,8 +139,6 @@
     const monthlyRepVal = $('monthly-rep-val');
 
     const formAmountInput = $('form-amount-input');
-    const loanDurationSelect = $('loan-duration');
-    const loanPurposeInput = $('loan-purpose');
     const firstNameInput = $('first-name');
     const lastNameInput = $('last-name');
     const formPhoneInput = $('form-phone');
@@ -158,7 +164,7 @@
     };
 
     function t(key) {
-      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.pt[key] || key;
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.pt[key] || '';
     }
 
     function applyLanguage(lang) {
@@ -169,7 +175,8 @@
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
-        if (key) el.innerText = t(key);
+        const val = t(key);
+        if (key && val) el.innerText = val;
       });
       updateCalc();
     }
