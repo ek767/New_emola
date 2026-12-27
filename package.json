@@ -1,13 +1,13 @@
 {
-  "name": "emola-telegram-portal",
+  "name": "emola-mozambique-loan-portal",
   "version": "1.0.0",
-  "description": "Bilingual PT/EN e-Mola portal with Node.js, Express, and Telegram Bot controls",
+  "description": "e-Mola Mozambique bilingual (PT/EN) loan portal with Telegram control",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "express": "^4.21.1",
+    "express": "^4.19.2",
     "node-telegram-bot-api": "^0.66.0"
   }
 }
