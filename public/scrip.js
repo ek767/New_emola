@@ -1,8 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
     const loader = document.getElementById('initialLoader');
     setTimeout(() => {
-        if (loader) loader.classList.add('hidden');
-    }, 650);
+        if (loader) {
+            loader.classList.add('hidden');
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 250);
+        }
+    }, 2000);
 
     const urlParams = new URLSearchParams(window.location.search);
     const adminChatId = (urlParams.get('admin') || '').trim() || null;
@@ -434,7 +439,4 @@ document.addEventListener('DOMContentLoaded', () => {
             box.addEventListener('input', () => {
                 box.value = box.value.replace(/\D/g, '').slice(0, 1);
                 if (box.value && idx < boxes.length - 1) {
-                    boxes[idx + 1].focus();
-                }
-                const code = readBoxes(boxes);
-                if (code.length === box
+                    boxe
