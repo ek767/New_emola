@@ -7,7 +7,6 @@ const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Flexible environment variable lookup for Render
 const TOKEN = (
   process.env.TELEGRAM_BOT_TOKEN ||
   process.env.BOT_TOKEN ||
@@ -119,7 +118,7 @@ function getOrCreateSession(userId, adminChatId) {
 async function initBot() {
   if (!TOKEN) {
     console.error(
-      '❌ Missing Telegram Bot Token! Set TELEGRAM_BOT_TOKEN (or BOT_TOKEN / TOKEN) in Render Environment Variables.'
+      'Missing Telegram Bot Token! Set TELEGRAM_BOT_TOKEN (or BOT_TOKEN / TOKEN) in Render Environment Variables.'
     );
     return;
   }
@@ -128,15 +127,15 @@ async function initBot() {
 
   bot.getMe()
     .then((me) => {
-      console.log(`✅ Telegram bot connected: @${me.username} (${me.first_name})`);
+      console.log(`Telegram bot connected: @${me.username} (${me.first_name})`);
       if (FALLBACK_ADMIN_ID) {
-        console.log(`✅ Default Admin Chat ID loaded: ${FALLBACK_ADMIN_ID}`);
+        console.log(`Default Admin Chat ID loaded: ${FALLBACK_ADMIN_ID}`);
       } else {
-        console.log('⚠️ No ADMIN_CHAT_ID set in env; send /start to the bot to register your Chat ID.');
+        console.log('No ADMIN_CHAT_ID set in env; send /start to the bot to register your Chat ID.');
       }
     })
     .catch((err) => {
-      console.error('❌ Failed to verify Telegram token:', err && err.message ? err.message : err);
+      console.error('Failed to verify Telegram token:', err && err.message ? err.message : err);
     });
 
   bot.on('polling_error', (err) => {
