@@ -1,7 +1,7 @@
 {
-  "name": "emola-mozambique-loan-portal",
+  "name": "emola-mozambique-mzn",
   "version": "1.0.0",
-  "description": "e-Mola Mozambique bilingual (PT/EN) loan portal with Telegram control",
+  "description": "e-Mola Mozambique loan portal in MZN with Telegram bot",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
