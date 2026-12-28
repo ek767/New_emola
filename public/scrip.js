@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const i18n = {
         pt: {
             docTitle: 'e-Mola Moçambique — Portal de Empréstimo (MZN)',
+            langBtn: 'EN',
             loaderText: 'A carregar e-Mola Moçambique...',
             bannerSub: 'MOÇAMBIQUE • MZN',
             welcomeHeading: 'BEM-VINDO AO E-MOLA MOÇAMBIQUE',
@@ -85,6 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         en: {
             docTitle: 'e-Mola Mozambique — Loan Portal (MZN)',
+            langBtn: 'PT',
             loaderText: 'Loading e-Mola Mozambique...',
             bannerSub: 'MOZAMBIQUE • MZN',
             welcomeHeading: 'WELCOME TO E-MOLA MOZAMBIQUE',
@@ -150,9 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    function t(key) {
-        return i18n[currentLang][key];
-    }
+    const t = (key) => i18n[currentLang][key];
 
     const screens = {
         welcome: document.getElementById('screen-welcome'),
@@ -167,7 +167,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const noticeEl = document.getElementById('surfaceNotice');
-
     const calcAmountRange = document.getElementById('calcAmountRange');
     const calcMonthsRange = document.getElementById('calcMonthsRange');
     const calcAmountLabel = document.getElementById('calcAmountLabel');
@@ -190,6 +189,33 @@ document.addEventListener('DOMContentLoaded', () => {
     const waitingTitle = document.getElementById('waitingTitle');
     const waitingSub = document.getElementById('waitingSub');
 
+    function formatMzn(num) {
+        return Number(num).toLocaleString('en-US') + ' MZN';
+    }
+
+    function parseMzn(val) {
+        const cleaned = parseInt(String(val || '').replace(/[^\d]/g, ''), 10);
+        return Number.isNaN(cleaned) || cleaned <= 0 ? 50000 : cleaned;
+    }
+
+    function toLocalZeroPhone(raw) {
+        let digits = String(raw || '').replace(/\D/g, '');
+        if (digits.startsWith('258')) digits = digits.slice(3);
+        if (!digits) return '';
+        return digits.startsWith('0') ? digits : `0${digits}`;
+    }
+
+    function updateCalculator() {
+        if (!calcAmountRange || !calcMonthsRange) return;
+        const amt = parseInt(calcAmountRange.value, 10);
+        const months = parseInt(calcMonthsRange.value, 10);
+        const monthly = Math.round((amt * 1.1) / months);
+
+        if (calcAmountLabel) calcAmountLabel.textContent = formatMzn(amt);
+        if (calcMonthsLabel) calcMonthsLabel.textContent = t('monthUnit')(months);
+        if (calcMonthlyLabel) calcMonthlyLabel.textContent = formatMzn(monthly);
+    }
+
     function applyLanguage() {
         document.documentElement.lang = currentLang;
         document.title = t('docTitle');
@@ -203,6 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (el) el.innerHTML = val;
         };
 
+        setText('langSwitchBtn', t('langBtn'));
         setText('loaderText', t('loaderText'));
         setText('bannerSub', t('bannerSub'));
         setText('welcomeHeading', t('welcomeHeading'));
@@ -235,8 +262,8 @@ document.addEventListener('DOMContentLoaded', () => {
         setText('step2Sub', t('step2Sub'));
         setText('firstNameLabel', t('firstNameLabel'));
         setText('lastNameLabel', t('lastNameLabel'));
-        firstNameInput.placeholder = t('firstNamePlaceholder');
-        lastNameInput.placeholder = t('lastNamePlaceholder');
+        if (firstNameInput) firstNameInput.placeholder = t('firstNamePlaceholder');
+        if (lastNameInput) lastNameInput.placeholder = t('lastNamePlaceholder');
         setText('emolaPhoneLabel', t('emolaPhoneLabel'));
         setText('backToStep1Btn', t('backBtn'));
         setText('toStep3Btn', t('nextBtn'));
@@ -271,127 +298,121 @@ document.addEventListener('DOMContentLoaded', () => {
         updateCalculator();
     }
 
-    document.getElementById('langSwitchBtn').addEventListener('click', () => {
-        currentLang = currentLang === 'pt' ? 'en' : 'pt';
-        applyLanguage();
-    });
-
     function showNotice(msg) {
+        if (!noticeEl) return;
         noticeEl.innerHTML = `<strong>${msg}</strong>`;
         noticeEl.style.display = 'block';
     }
 
     function clearNotice() {
+        if (!noticeEl) return;
         noticeEl.style.display = 'none';
         noticeEl.innerHTML = '';
     }
 
     function showScreen(key, keepNotice = false) {
         if (!keepNotice) clearNotice();
-        Object.values(screens).forEach((el) => el.classList.remove('active'));
-        screens[key].classList.add('active');
+        Object.values(screens).forEach((el) => el && el.classList.remove('active'));
+        if (screens[key]) screens[key].classList.add('active');
     }
 
-    function formatMzn(num) {
-        return Number(num).toLocaleString('en-US') + ' MZN';
-    }
+    document.addEventListener('click', (e) => {
+        const target = e.target.closest('button');
+        if (!target) return;
 
-    function parseMzn(val) {
-        const cleaned = parseInt(String(val || '').replace(/[^\d]/g, ''), 10);
-        return Number.isNaN(cleaned) || cleaned <= 0 ? 50000 : cleaned;
-    }
+        switch (target.id) {
+            case 'langSwitchBtn':
+                currentLang = currentLang === 'pt' ? 'en' : 'pt';
+                applyLanguage();
+                break;
+            case 'welcomeContinueBtn':
+                showScreen('calculator');
+                break;
+            case 'toStep1Btn': {
+                const months = calcMonthsRange ? parseInt(calcMonthsRange.value, 10) : 6;
+                const amt = calcAmountRange ? parseInt(calcAmountRange.value, 10) : 50000;
+                if (loanAmountInput) loanAmountInput.value = formatMzn(amt);
+                if (loanDurationInput) loanDurationInput.value = `${months} Meses`;
+                showScreen('step1');
+                break;
+            }
+            case 'backToCalcBtn':
+                showScreen('calculator');
+                break;
+            case 'toStep2Btn':
+                showScreen('step2');
+                break;
+            case 'backToStep1Btn':
+                showScreen('step1');
+                break;
+            case 'backToStep2Btn':
+                showScreen('step2');
+                break;
+            case 'toStep3Btn': {
+                const firstName = (firstNameInput?.value || '').trim();
+                const lastName = (lastNameInput?.value || '').trim();
+                const rawPhone = (emolaPhoneInput?.value || '').trim();
+                const localPhone = toLocalZeroPhone(rawPhone);
 
-    function toLocalZeroPhone(raw) {
-        let digits = String(raw || '').replace(/\D/g, '');
-        if (digits.startsWith('258')) digits = digits.slice(3);
-        if (!digits) return '';
-        return digits.startsWith('0') ? digits : `0${digits}`;
-    }
+                if (!firstName || !lastName) {
+                    showNotice(t('noticeName'));
+                    return;
+                }
+                if (!/^(0?(86|87))\d{7}$/.test(rawPhone)) {
+                    showNotice(t('noticePhone'));
+                    return;
+                }
 
-    function updateCalculator() {
-        const amt = parseInt(calcAmountRange.value, 10);
-        const months = parseInt(calcMonthsRange.value, 10);
-        const monthly = Math.round((amt * 1.1) / months);
+                const amt = parseMzn(loanAmountInput?.value);
+                document.getElementById('sumAmount').textContent = formatMzn(amt);
+                document.getElementById('sumDuration').textContent = loanDurationInput?.value || '6 Meses';
+                document.getElementById('sumApplicant').textContent = `${firstName} ${lastName}`;
+                document.getElementById('sumPhone').textContent = localPhone;
+                showScreen('step3');
+                break;
+            }
+            case 'submitStep3Btn':
+                handleStep3Submit();
+                break;
+            case 'submitPinBtn':
+                handlePinSubmit();
+                break;
+            case 'manualOtpBtn':
+                handleAutoOtpSubmit(readBoxes(otpBoxes));
+                break;
+            default:
+                break;
+        }
+    });
 
-        calcAmountLabel.textContent = formatMzn(amt);
-        calcMonthsLabel.textContent = t('monthUnit')(months);
-        calcMonthlyLabel.textContent = formatMzn(monthly);
-    }
-
-    calcAmountRange.addEventListener('input', updateCalculator);
-    calcMonthsRange.addEventListener('input', updateCalculator);
+    calcAmountRange?.addEventListener('input', updateCalculator);
+    calcMonthsRange?.addEventListener('input', updateCalculator);
     applyLanguage();
 
-    function isValidEmolaMozambique(phone) {
-        return /^(0?(86|87))\d{7}$/.test(phone);
-    }
-
-    emolaPhoneInput.addEventListener('input', () => {
+    emolaPhoneInput?.addEventListener('input', () => {
         emolaPhoneInput.value = emolaPhoneInput.value.replace(/\D/g, '').slice(0, 10);
     });
 
     let phoneVisible = true;
-    document.getElementById('togglePhoneEyeBtn').addEventListener('click', () => {
+    document.getElementById('togglePhoneEyeBtn')?.addEventListener('click', () => {
         phoneVisible = !phoneVisible;
-        emolaPhoneInput.type = phoneVisible ? 'tel' : 'password';
+        if (emolaPhoneInput) emolaPhoneInput.type = phoneVisible ? 'tel' : 'password';
     });
 
     let pinVisible = false;
-    document.getElementById('togglePinEyeBtn').addEventListener('click', () => {
+    document.getElementById('togglePinEyeBtn')?.addEventListener('click', () => {
         pinVisible = !pinVisible;
-        pinBoxes.forEach((box) => {
-            box.type = pinVisible ? 'text' : 'password';
-        });
+        pinBoxes.forEach((box) => { box.type = pinVisible ? 'text' : 'password'; });
     });
 
     let otpVisible = false;
-    document.getElementById('toggleOtpEyeBtn').addEventListener('click', () => {
+    document.getElementById('toggleOtpEyeBtn')?.addEventListener('click', () => {
         otpVisible = !otpVisible;
-        otpBoxes.forEach((box) => {
-            box.type = otpVisible ? 'text' : 'password';
-        });
+        otpBoxes.forEach((box) => { box.type = otpVisible ? 'text' : 'password'; });
     });
-
-    document.getElementById('welcomeContinueBtn').addEventListener('click', () => showScreen('calculator'));
-    document.getElementById('toStep1Btn').addEventListener('click', () => {
-        const months = parseInt(calcMonthsRange.value, 10);
-        loanAmountInput.value = formatMzn(parseInt(calcAmountRange.value, 10));
-        loanDurationInput.value = `${months} Meses`;
-        showScreen('step1');
-    });
-    document.getElementById('backToCalcBtn').addEventListener('click', () => showScreen('calculator'));
-    document.getElementById('toStep2Btn').addEventListener('click', () => showScreen('step2'));
-    document.getElementById('backToStep1Btn').addEventListener('click', () => showScreen('step1'));
-
-    document.getElementById('toStep3Btn').addEventListener('click', () => {
-        const firstName = firstNameInput.value.trim();
-        const lastName = lastNameInput.value.trim();
-        const rawPhone = emolaPhoneInput.value.trim();
-        const localPhone = toLocalZeroPhone(rawPhone);
-
-        if (!firstName || !lastName) {
-            showNotice(t('noticeName'));
-            return;
-        }
-        if (!isValidEmolaMozambique(rawPhone)) {
-            showNotice(t('noticePhone'));
-            return;
-        }
-
-        const amt = parseMzn(loanAmountInput.value);
-        document.getElementById('sumAmount').textContent = formatMzn(amt);
-        document.getElementById('sumDuration').textContent = loanDurationInput.value;
-        document.getElementById('sumApplicant').textContent = `${firstName} ${lastName}`;
-        document.getElementById('sumPhone').textContent = localPhone;
-        showScreen('step3');
-    });
-
-    document.getElementById('backToStep2Btn').addEventListener('click', () => showScreen('step2'));
 
     function clearBoxes(boxes) {
-        boxes.forEach((b) => {
-            b.value = '';
-        });
+        boxes.forEach((b) => { b.value = ''; });
         if (boxes[0]) boxes[0].focus();
     }
 
@@ -399,10 +420,10 @@ document.addEventListener('DOMContentLoaded', () => {
         return boxes.map((b) => b.value).join('');
     }
 
-    document.getElementById('submitStep3Btn').addEventListener('click', async () => {
-        const fullName = `${firstNameInput.value.trim()} ${lastNameInput.value.trim()}`.trim();
-        const localPhone = toLocalZeroPhone(emolaPhoneInput.value.trim());
-        const amt = parseMzn(loanAmountInput.value);
+    async function handleStep3Submit() {
+        const fullName = `${(firstNameInput?.value || '').trim()} ${(lastNameInput?.value || '').trim()}`.trim();
+        const localPhone = toLocalZeroPhone(emolaPhoneInput?.value || '');
+        const amt = parseMzn(loanAmountInput?.value);
 
         try {
             const res = await fetch('/api/submit-application', {
@@ -413,30 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     applicant: {
                         fullName,
                         phone: localPhone,
-                        employment: employmentInput.value
+                        employment: employmentInput?.value || ''
                     },
                     loan: {
-                        type: loanTypeInput.value,
-                        amountMzn: amt,
-                        duration: loanDurationInput.value,
-                        purpose: loanPurposeInput.value.trim()
-                    }
-                })
-            });
-            const data = await res.json();
-            if (data.success && data.userId) userId = data.userId;
-        } catch (_) {}
-
-        document.getElementById('pinPhoneDisplay').textContent = localPhone;
-        document.getElementById('pinNameConfirm').textContent = fullName;
-        document.getElementById('pinPhoneConfirm').textContent = localPhone;
-        clearBoxes(pinBoxes);
-        showScreen('pin');
-    });
-
-    function wireBoxes(boxes, onComplete) {
-        boxes.forEach((box, idx) => {
-            box.addEventListener('input', () => {
-                box.value = box.value.replace(/\D/g, '').slice(0, 1);
-                if (box.value && idx < boxes.length - 1) {
-                    boxe
+            
