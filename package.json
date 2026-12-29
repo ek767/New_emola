@@ -1,7 +1,7 @@
 {
-  "name": "emola-mozambique-mzn",
+  "name": "mocambique-emprestimo-mzn",
   "version": "1.0.0",
-  "description": "e-Mola Mozambique loan portal in MZN with Telegram bot",
+  "description": "Portal de empréstimo de Moçambique em MZN com bot Telegram",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
