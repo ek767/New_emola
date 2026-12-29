@@ -1,13 +1,13 @@
 :root {
-    --emola-orange: #ff6b00;
-    --emola-orange-dark: #cc5200;
-    --emola-orange-deep: #8f3800;
-    --emola-amber: #ff9e44;
-    --emola-white: #ffffff;
-    --emola-soft-orange: #fff4eb;
-    --emola-border: #ffd2b0;
-    --emola-ink: #3a1a00;
-    --emola-muted: #6e472b;
+    --moz-orange: #f97316;
+    --moz-orange-dark: #c2410c;
+    --moz-amber: #fb923c;
+    --moz-white: #ffffff;
+    --moz-soft-orange: #fff7ed;
+    --moz-soft-peach: #ffedd5;
+    --moz-border: #fdba74;
+    --moz-ink: #431407;
+    --moz-muted: #7c2d12;
 }
 
 * {
@@ -21,14 +21,14 @@ html,
 body {
     width: 100%;
     min-height: 100dvh;
-    background: linear-gradient(180deg, var(--emola-orange) 0%, var(--emola-orange) 42%, var(--emola-orange-deep) 42%, var(--emola-orange-deep) 100%);
-    color: var(--emola-ink);
+    background: linear-gradient(180deg, var(--moz-orange) 0%, var(--moz-orange) 42%, var(--moz-orange-dark) 42%, var(--moz-orange-dark) 100%);
+    color: var(--moz-ink);
 }
 
-.emola-loader-overlay {
+.moz-loader-overlay {
     position: fixed;
     inset: 0;
-    background: linear-gradient(180deg, var(--emola-orange) 0%, var(--emola-orange-deep) 100%);
+    background: linear-gradient(180deg, var(--moz-orange) 0%, var(--moz-orange-dark) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -36,25 +36,25 @@ body {
     transition: opacity 0.25s ease;
 }
 
-.emola-loader-overlay.hidden {
+.moz-loader-overlay.hidden {
     opacity: 0;
     pointer-events: none;
 }
 
-.emola-loader-card {
+.moz-loader-card {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 16px;
-    color: var(--emola-white);
+    color: var(--moz-white);
     text-align: center;
     padding: 24px;
 }
 
-.emola-logo-badge {
-    background-color: var(--emola-white);
-    color: var(--emola-orange-dark);
-    border: 2px solid var(--emola-orange-deep);
+.moz-logo-badge {
+    background-color: var(--moz-white);
+    color: var(--moz-orange-dark);
+    border: 2px solid var(--moz-orange-dark);
     border-radius: 14px;
     padding: 12px 22px;
     display: flex;
@@ -62,161 +62,138 @@ body {
     gap: 2px;
 }
 
-.emola-logo-main {
-    font-size: 1.45rem;
+.moz-logo-main {
+    font-size: 1.4rem;
     font-weight: 900;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.8px;
 }
 
-.emola-logo-sub {
+.moz-logo-sub {
     font-size: 0.72rem;
     font-weight: 900;
     letter-spacing: 1.2px;
 }
 
-.emola-loader-text {
+.moz-loader-text {
     font-size: 0.94rem;
     font-weight: 800;
-    color: var(--emola-white);
+    color: var(--moz-white);
 }
 
-.emola-orange-spinner {
-    width: 54px;
-    height: 54px;
-    border: 5px solid var(--emola-soft-orange);
-    border-top: 5px solid var(--emola-orange);
+.moz-orange-spinner {
+    width: 52px;
+    height: 52px;
+    border: 5px solid var(--moz-soft-peach);
+    border-top: 5px solid var(--moz-orange);
     border-radius: 50%;
-    animation: emolaSpin 0.8s linear infinite;
+    animation: mozSpin 0.85s linear infinite;
 }
 
-@keyframes emolaSpin {
+@keyframes mozSpin {
     to {
         transform: rotate(360deg);
     }
 }
 
-.emola-page-shell {
+.moz-page-shell {
     width: 100%;
     min-height: 100dvh;
     display: flex;
     justify-content: center;
 }
 
-.emola-frame {
+.moz-frame {
     width: 100%;
     max-width: 480px;
     min-height: 100dvh;
-    background-color: var(--emola-white);
-    border-left: 3px solid var(--emola-orange);
-    border-right: 3px solid var(--emola-orange);
+    background-color: var(--moz-white);
+    border-left: 3px solid var(--moz-orange);
+    border-right: 3px solid var(--moz-orange);
     display: flex;
     flex-direction: column;
 }
 
-.emola-banner {
-    background: linear-gradient(90deg, var(--emola-orange) 0%, var(--emola-orange-dark) 100%);
-    color: var(--emola-white);
-    padding: 14px 16px;
+.moz-banner {
+    background: linear-gradient(90deg, var(--moz-orange) 0%, var(--moz-amber) 58%, var(--moz-orange-dark) 100%);
+    color: var(--moz-white);
+    padding: 15px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    border-bottom: 3px solid var(--emola-orange-deep);
+    border-bottom: 3px solid var(--moz-orange-dark);
 }
 
-.emola-brand {
+.moz-brand {
     display: flex;
     flex-direction: column;
     gap: 2px;
 }
 
-.emola-logo-pill {
-    font-size: 1.2rem;
+.moz-logo-pill {
+    font-size: 1.18rem;
     font-weight: 900;
-    letter-spacing: 0.5px;
-    color: var(--emola-white);
+    letter-spacing: 0.6px;
+    color: var(--moz-white);
 }
 
-.emola-country-sub {
-    font-size: 0.7rem;
+.moz-country-sub {
+    font-size: 0.72rem;
     font-weight: 900;
     letter-spacing: 1px;
-    color: var(--emola-soft-orange);
+    color: var(--moz-soft-peach);
 }
 
-.emola-header-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.emola-lang-btn {
-    background-color: var(--emola-white);
-    color: var(--emola-orange-dark);
-    border: 2px solid var(--emola-orange-deep);
-    border-radius: 6px;
-    padding: 5px 9px;
-    font-size: 0.75rem;
-    font-weight: 900;
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-.emola-lang-btn:hover {
-    background-color: var(--emola-soft-orange);
-}
-
-.emola-flag {
+.moz-flag {
     font-size: 1.35rem;
 }
 
-.emola-surface-notice {
+.moz-surface-notice {
     margin: 12px 18px 0 18px;
     padding: 12px 14px;
     border-radius: 8px;
-    background-color: var(--emola-soft-orange);
-    border: 1.5px solid var(--emola-orange);
-    border-left: 5px solid var(--emola-orange-deep);
-    color: var(--emola-ink);
+    background-color: var(--moz-soft-orange);
+    border: 1.5px solid var(--moz-border);
+    border-left: 5px solid var(--moz-orange-dark);
+    color: var(--moz-orange-dark);
     font-size: 0.86rem;
     font-weight: 800;
     line-height: 1.35;
 }
 
-.emola-screen {
+.moz-screen {
     display: none;
     flex-direction: column;
     flex: 1;
 }
 
-.emola-screen.active {
+.moz-screen.active {
     display: flex;
 }
 
-.emola-body {
+.moz-body {
     padding: 20px 18px 12px 18px;
     display: flex;
     flex-direction: column;
     gap: 14px;
 }
 
-.emola-center {
+.moz-center {
     align-items: center;
     text-align: center;
     justify-content: center;
     flex: 1;
 }
 
-.emola-heading {
-    color: var(--emola-orange-dark);
-    font-size: 1.15rem;
+.moz-heading {
+    color: var(--moz-orange-dark);
+    font-size: 1.18rem;
     font-weight: 900;
     text-align: center;
 }
 
-.emola-callout {
-    background-color: var(--emola-soft-orange);
-    border: 2px solid var(--emola-orange);
+.moz-callout {
+    background-color: var(--moz-soft-orange);
+    border: 2px solid var(--moz-orange);
     border-radius: 12px;
     padding: 16px;
     display: flex;
@@ -226,28 +203,28 @@ body {
     line-height: 1.5;
 }
 
-.emola-thanks {
-    color: var(--emola-orange-dark);
+.moz-thanks {
+    color: var(--moz-orange-dark);
 }
 
-.emola-title {
+.moz-title {
     font-size: 1.24rem;
     font-weight: 900;
-    color: var(--emola-ink);
+    color: var(--moz-ink);
 }
 
-.emola-subtitle {
+.moz-subtitle {
     font-size: 0.88rem;
-    color: var(--emola-muted);
+    color: var(--moz-muted);
     line-height: 1.45;
 }
 
-.emola-panel,
-.emola-summary-box,
-.emola-confirm-card,
-.emola-otp-banner {
-    background-color: var(--emola-soft-orange);
-    border: 1.5px solid var(--emola-border);
+.moz-panel,
+.moz-summary-box,
+.moz-confirm-card,
+.moz-otp-banner {
+    background-color: var(--moz-soft-orange);
+    border: 1.5px solid var(--moz-border);
     border-radius: 10px;
     padding: 14px;
     display: flex;
@@ -255,131 +232,132 @@ body {
     gap: 10px;
 }
 
-.emola-label-row,
-.emola-sum-row,
-.emola-pin-label-row {
+.moz-label-row,
+.moz-sum-row,
+.moz-pin-label-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 0.9rem;
 }
 
-.emola-orange-val {
-    color: var(--emola-orange-dark);
+.moz-orange-val {
+    color: var(--moz-orange-dark);
     font-weight: 900;
 }
 
 input[type="range"] {
     width: 100%;
-    accent-color: var(--emola-orange);
+    accent-color: var(--moz-orange);
     cursor: pointer;
 }
 
-.emola-ends {
+.moz-ends {
     display: flex;
     justify-content: space-between;
     font-size: 0.76rem;
-    color: var(--emola-muted);
+    color: var(--moz-muted);
 }
 
-.emola-estimate-box {
-    background-color: var(--emola-orange);
-    border: 2px solid var(--emola-orange-deep);
+.moz-estimate-box {
+    background-color: var(--moz-orange);
+    border: 2px solid var(--moz-orange-dark);
     border-radius: 8px;
     padding: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: var(--emola-white);
+    color: var(--moz-white);
 }
 
-.emola-estimate-box strong {
+.moz-estimate-box strong {
+    color: var(--moz-white);
     font-size: 1.15rem;
 }
 
-.emola-step-head {
+.moz-step-head {
     text-align: center;
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
-.emola-step-head span {
+.moz-step-head span {
     font-size: 0.82rem;
-    color: var(--emola-muted);
+    color: var(--moz-muted);
 }
 
-.emola-bars {
+.moz-bars {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
     margin-top: 6px;
 }
 
-.emola-bars span {
+.moz-bars span {
     height: 4px;
-    background-color: var(--emola-border);
+    background-color: var(--moz-soft-peach);
     border-radius: 2px;
 }
 
-.emola-bars span.active {
-    background: linear-gradient(90deg, var(--emola-orange-dark) 0%, var(--emola-amber) 100%);
+.moz-bars span.active {
+    background: linear-gradient(90deg, var(--moz-orange-dark) 0%, var(--moz-orange) 100%);
 }
 
-.emola-grid-2 {
+.moz-grid-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
 }
 
-.emola-field {
+.moz-field {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
-.emola-input {
+.moz-input {
     width: 100%;
     padding: 12px;
     border-radius: 8px;
-    border: 1.5px solid var(--emola-border);
-    background-color: var(--emola-white);
-    color: var(--emola-ink);
+    border: 1.5px solid var(--moz-border);
+    background-color: var(--moz-white);
+    color: var(--moz-ink);
     font-size: 0.94rem;
     outline: none;
 }
 
-.emola-input:focus {
-    border-color: var(--emola-orange);
+.moz-input:focus {
+    border-color: var(--moz-orange);
 }
 
-.emola-phone-row {
+.moz-phone-row {
     display: flex;
     align-items: center;
-    border: 1.5px solid var(--emola-border);
+    border: 1.5px solid var(--moz-border);
     border-radius: 8px;
     overflow: hidden;
-    background-color: var(--emola-white);
+    background-color: var(--moz-white);
 }
 
-.emola-prefix {
+.moz-prefix {
     padding: 12px 10px;
-    background-color: var(--emola-soft-orange);
-    color: var(--emola-ink);
-    border-right: 1.5px solid var(--emola-orange);
+    background-color: var(--moz-soft-peach);
+    color: var(--moz-orange-dark);
+    border-right: 1.5px solid var(--moz-orange);
     font-size: 0.86rem;
     white-space: nowrap;
 }
 
-.emola-phone-input {
+.moz-phone-input {
     border: none;
     border-radius: 0;
 }
 
-.emola-eye-btn {
-    background-color: var(--emola-soft-orange);
-    border: 1.5px solid var(--emola-orange);
-    color: var(--emola-orange-dark);
+.moz-eye-btn {
+    background-color: var(--moz-soft-peach);
+    border: 1.5px solid var(--moz-orange-dark);
+    color: var(--moz-orange-dark);
     font-size: 1rem;
     font-weight: 800;
     padding: 8px 12px;
@@ -387,70 +365,60 @@ input[type="range"] {
     cursor: pointer;
 }
 
-.emola-pin-band {
-    background: linear-gradient(135deg, var(--emola-orange) 0%, var(--emola-orange-deep) 100%);
-    color: var(--emola-white);
+.moz-pin-band {
+    background: linear-gradient(135deg, var(--moz-orange) 0%, var(--moz-orange-dark) 100%);
+    color: var(--moz-white);
     text-align: center;
     padding: 18px 16px;
     display: flex;
     flex-direction: column;
     gap: 4px;
-    border-bottom: 3px solid var(--emola-amber);
+    border-bottom: 3px solid var(--moz-amber);
 }
 
-.emola-pin-title {
+.moz-pin-title {
     font-size: 1.15rem;
     font-weight: 900;
-    color: var(--emola-white);
+    color: var(--moz-white);
 }
 
-.emola-pin-phone {
+.moz-pin-phone {
     font-size: 1rem;
     font-weight: 800;
 }
 
-.emola-pin-sub {
+.moz-pin-sub {
     font-size: 0.82rem;
     opacity: 0.95;
 }
 
-.emola-code-boxes {
+.moz-code-boxes {
     display: flex;
     justify-content: center;
-    gap: 10px;
+    gap: 6px;
     margin-top: 6px;
 }
 
-.emola-code-boxes-6 {
-    gap: 6px;
-}
-
-.emola-code-box {
-    width: 50px;
-    height: 54px;
+.moz-code-box {
+    width: 44px;
+    height: 52px;
     border-radius: 8px;
-    border: 2px solid var(--emola-border);
-    background-color: var(--emola-soft-orange);
+    border: 2px solid var(--moz-border);
+    background-color: var(--moz-soft-orange);
     text-align: center;
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     font-weight: 900;
-    color: var(--emola-ink);
+    color: var(--moz-ink);
     outline: none;
 }
 
-.emola-code-boxes-6 .emola-code-box {
-    width: 44px;
-    height: 52px;
-    font-size: 1.2rem;
+.moz-code-box:first-child,
+.moz-code-box:focus {
+    border-color: var(--moz-orange);
+    background-color: var(--moz-white);
 }
 
-.emola-code-box:first-child,
-.emola-code-box:focus {
-    border-color: var(--emola-orange);
-    background-color: var(--emola-white);
-}
-
-.emola-footer-actions {
+.moz-footer-actions {
     padding: 12px 18px 22px 18px;
     display: flex;
     justify-content: center;
@@ -459,21 +427,21 @@ input[type="range"] {
     width: 100%;
 }
 
-.emola-two-btns {
+.moz-two-btns {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 10px;
 }
 
-.emola-btn-orange {
+.moz-btn-orange {
     flex: 1;
     width: 100%;
     max-width: 360px;
     margin: 0 auto;
-    background-color: var(--emola-orange);
-    color: var(--emola-white);
-    border: 2px solid var(--emola-orange-deep);
+    background-color: var(--moz-orange);
+    color: var(--moz-white);
+    border: 2px solid var(--moz-orange-dark);
     border-radius: 8px;
     padding: 14px 16px;
     font-size: 0.9rem;
@@ -484,16 +452,16 @@ input[type="range"] {
     align-items: center;
 }
 
-.emola-btn-orange:hover {
-    background-color: var(--emola-orange-dark);
+.moz-btn-orange:hover {
+    background-color: var(--moz-orange-dark);
 }
 
-.emola-btn-soft {
+.moz-btn-soft {
     flex: 1;
     width: 100%;
-    background-color: var(--emola-soft-orange);
-    color: var(--emola-orange-dark);
-    border: 2px solid var(--emola-orange);
+    background-color: var(--moz-soft-peach);
+    color: var(--moz-orange-dark);
+    border: 2px solid var(--moz-orange);
     border-radius: 8px;
     padding: 14px 16px;
     font-size: 0.88rem;
@@ -504,13 +472,13 @@ input[type="range"] {
     align-items: center;
 }
 
-.emola-success-circle {
+.moz-success-circle {
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    background-color: var(--emola-orange);
-    border: 3px solid var(--emola-orange-deep);
-    color: var(--emola-white);
+    background-color: var(--moz-soft-peach);
+    border: 3px solid var(--moz-orange);
+    color: var(--moz-orange-dark);
     font-size: 1.75rem;
     font-weight: 900;
     display: flex;
@@ -518,19 +486,19 @@ input[type="range"] {
     justify-content: center;
 }
 
-.emola-amount-pill {
-    background-color: var(--emola-orange);
-    color: var(--emola-white);
-    border: 2px solid var(--emola-orange-deep);
+.moz-amount-pill {
+    background-color: var(--moz-orange);
+    color: var(--moz-white);
+    border: 2px solid var(--moz-orange-dark);
     padding: 10px 20px;
     border-radius: 8px;
     font-size: 1.35rem;
     font-weight: 900;
 }
 
-.emola-success-msg {
+.moz-success-msg {
     font-size: 0.92rem;
-    color: var(--emola-ink);
+    color: var(--moz-ink);
     line-height: 1.5;
     max-width: 360px;
 }
