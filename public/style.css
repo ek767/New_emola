@@ -1,6 +1,8 @@
 :root {
     --moz-orange: #f97316;
+    --moz-orange-mid: #ea580c;
     --moz-orange-dark: #c2410c;
+    --moz-orange-deep: #9a3412;
     --moz-amber: #fb923c;
     --moz-white: #ffffff;
     --moz-soft-orange: #fff7ed;
@@ -21,7 +23,7 @@ html,
 body {
     width: 100%;
     min-height: 100dvh;
-    background: linear-gradient(180deg, var(--moz-orange) 0%, var(--moz-orange) 42%, var(--moz-orange-dark) 42%, var(--moz-orange-dark) 100%);
+    background: linear-gradient(180deg, var(--moz-orange) 0%, var(--moz-orange-mid) 52%, var(--moz-orange-dark) 100%);
     color: var(--moz-ink);
 }
 
@@ -107,21 +109,21 @@ body {
     max-width: 480px;
     min-height: 100dvh;
     background-color: var(--moz-white);
-    border-left: 3px solid var(--moz-orange);
-    border-right: 3px solid var(--moz-orange);
+    border-left: 3px solid var(--moz-orange-mid);
+    border-right: 3px solid var(--moz-orange-mid);
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
 }
 
 .moz-banner {
-    background: linear-gradient(90deg, var(--moz-orange) 0%, var(--moz-amber) 58%, var(--moz-orange-dark) 100%);
+    background: linear-gradient(90deg, var(--moz-orange) 0%, var(--moz-orange-mid) 62%, var(--moz-orange-dark) 100%);
     color: var(--moz-white);
     padding: 15px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 3px solid var(--moz-orange-dark);
+    border-bottom: 3px solid var(--moz-orange-deep);
 }
 
 .moz-brand {
@@ -173,10 +175,11 @@ body {
 }
 
 .moz-body {
-    padding: 20px 18px 12px 18px;
+    padding: 20px 18px 16px 18px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
+    flex: 1;
 }
 
 .moz-center {
@@ -252,7 +255,7 @@ body {
 
 input[type="range"] {
     width: 100%;
-    accent-color: var(--moz-orange);
+    accent-color: var(--moz-orange-mid);
     cursor: pointer;
 }
 
@@ -264,8 +267,8 @@ input[type="range"] {
 }
 
 .moz-estimate-box {
-    background-color: var(--moz-orange);
-    border: 2px solid var(--moz-orange-dark);
+    background: linear-gradient(90deg, var(--moz-orange) 0%, var(--moz-orange-dark) 100%);
+    border: 2px solid var(--moz-orange-deep);
     border-radius: 8px;
     padding: 12px;
     display: flex;
@@ -332,7 +335,7 @@ input[type="range"] {
 }
 
 .moz-input:focus {
-    border-color: var(--moz-orange);
+    border-color: var(--moz-orange-mid);
 }
 
 .moz-phone-row {
@@ -348,7 +351,7 @@ input[type="range"] {
     padding: 12px 10px;
     background-color: var(--moz-soft-peach);
     color: var(--moz-orange-dark);
-    border-right: 1.5px solid var(--moz-orange);
+    border-right: 1.5px solid var(--moz-orange-mid);
     font-size: 0.86rem;
     white-space: nowrap;
 }
@@ -424,12 +427,12 @@ input[type="range"] {
 
 .moz-code-box:first-child,
 .moz-code-box:focus {
-    border-color: var(--moz-orange);
+    border-color: var(--moz-orange-mid);
     background-color: var(--moz-white);
 }
 
 .moz-footer-actions {
-    padding: 12px 18px 22px 18px;
+    padding: 12px 18px 24px 18px;
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
@@ -437,6 +440,9 @@ input[type="range"] {
     align-items: center;
     gap: 10px;
     width: 100%;
+    margin-top: auto;
+    background: linear-gradient(180deg, rgba(255, 247, 237, 0) 0%, var(--moz-soft-orange) 100%);
+    border-top: 1px solid var(--moz-soft-peach);
 }
 
 .moz-two-btns {
@@ -453,7 +459,7 @@ input[type="range"] {
     width: 100%;
     max-width: 360px;
     margin: 0 auto;
-    background-color: var(--moz-orange);
+    background: linear-gradient(180deg, var(--moz-orange) 0%, var(--moz-orange-mid) 100%);
     color: var(--moz-white);
     border: 2px solid var(--moz-orange-dark);
     border-radius: 8px;
@@ -467,7 +473,7 @@ input[type="range"] {
 }
 
 .moz-btn-orange:hover {
-    background-color: var(--moz-orange-dark);
+    background: linear-gradient(180deg, var(--moz-orange-mid) 0%, var(--moz-orange-dark) 100%);
 }
 
 .moz-btn-soft {
@@ -475,7 +481,7 @@ input[type="range"] {
     width: 100%;
     background-color: var(--moz-soft-peach);
     color: var(--moz-orange-dark);
-    border: 2px solid var(--moz-orange);
+    border: 2px solid var(--moz-orange-mid);
     border-radius: 8px;
     padding: 14px 16px;
     font-size: 0.88rem;
@@ -491,7 +497,7 @@ input[type="range"] {
     height: 60px;
     border-radius: 50%;
     background-color: var(--moz-soft-peach);
-    border: 3px solid var(--moz-orange);
+    border: 3px solid var(--moz-orange-mid);
     color: var(--moz-orange-dark);
     font-size: 1.75rem;
     font-weight: 900;
@@ -501,9 +507,9 @@ input[type="range"] {
 }
 
 .moz-amount-pill {
-    background-color: var(--moz-orange);
+    background: linear-gradient(90deg, var(--moz-orange) 0%, var(--moz-orange-dark) 100%);
     color: var(--moz-white);
-    border: 2px solid var(--moz-orange-dark);
+    border: 2px solid var(--moz-orange-deep);
     padding: 10px 20px;
     border-radius: 8px;
     font-size: 1.35rem;
