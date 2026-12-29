@@ -8,6 +8,10 @@
     --moz-surface: rgba(255, 255, 255, 0.12);
     --moz-surface-strong: rgba(255, 255, 255, 0.18);
     --moz-border: rgba(255, 255, 255, 0.45);
+    --moz-alert-bg: #fff5f5;
+    --moz-alert-border: #dc2626;
+    --moz-alert-accent: #991b1b;
+    --moz-alert-text: #b91c1c;
 }
 
 * {
@@ -153,13 +157,17 @@ body {
     margin: 12px 18px 0 18px;
     padding: 12px 14px;
     border-radius: 8px;
-    background-color: var(--moz-surface-strong);
-    border: 1.5px solid var(--moz-border);
-    border-left: 5px solid var(--moz-white);
-    color: var(--moz-white);
+    background-color: var(--moz-alert-bg);
+    border: 1.5px solid var(--moz-alert-border);
+    border-left: 5px solid var(--moz-alert-accent);
+    color: var(--moz-alert-text);
     font-size: 0.86rem;
-    font-weight: 800;
+    font-weight: 900;
     line-height: 1.35;
+}
+
+.moz-surface-notice strong {
+    color: var(--moz-alert-text);
 }
 
 .moz-screen {
