@@ -166,7 +166,6 @@ body {
 .moz-screen {
     display: none;
     flex-direction: column;
-    flex: 1;
     width: 100%;
 }
 
@@ -175,18 +174,17 @@ body {
 }
 
 .moz-body {
-    padding: 20px 18px 16px 18px;
+    padding: 20px 18px 12px 18px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    flex: 1;
+    gap: 14px;
 }
 
 .moz-center {
     align-items: center;
     text-align: center;
     justify-content: center;
-    flex: 1;
+    min-height: 300px;
 }
 
 .moz-heading {
@@ -197,7 +195,7 @@ body {
 }
 
 .moz-callout {
-    background-color: var(--moz-soft-orange);
+    background-color: var(--moz-white);
     border: 2px solid var(--moz-orange);
     border-radius: 12px;
     padding: 16px;
@@ -228,7 +226,7 @@ body {
 .moz-summary-box,
 .moz-confirm-card,
 .moz-otp-banner {
-    background-color: var(--moz-soft-orange);
+    background-color: var(--moz-white);
     border: 1.5px solid var(--moz-border);
     border-radius: 10px;
     padding: 14px;
@@ -417,7 +415,7 @@ input[type="range"] {
     height: 52px;
     border-radius: 8px;
     border: 2px solid var(--moz-border);
-    background-color: var(--moz-soft-orange);
+    background-color: var(--moz-white);
     text-align: center;
     font-size: 1.25rem;
     font-weight: 900;
@@ -440,9 +438,7 @@ input[type="range"] {
     align-items: center;
     gap: 10px;
     width: 100%;
-    margin-top: auto;
-    background: linear-gradient(180deg, rgba(255, 247, 237, 0) 0%, var(--moz-soft-orange) 100%);
-    border-top: 1px solid var(--moz-soft-peach);
+    background-color: var(--moz-white);
 }
 
 .moz-two-btns {
