@@ -1,132 +1,128 @@
 <!DOCTYPE html>
-<html lang="pt" translate="no">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google" content="notranslate">
-    <title>e-Mola Moçambique — Portal de Empréstimo (MZN)</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Moçambique — Portal de Empréstimo (MZN)</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="initialLoader" class="emola-loader-overlay" aria-live="polite">
-        <div class="emola-loader-card">
-            <div class="emola-logo-badge">
-                <span class="emola-logo-main">e-Mola</span>
-                <span class="emola-logo-sub">MOÇAMBIQUE • MZN</span>
+    <div id="initialLoader" class="moz-loader-overlay" aria-live="polite">
+        <div class="moz-loader-card">
+            <div class="moz-logo-badge">
+                <span class="moz-logo-main">CRÉDITO MZ</span>
+                <span class="moz-logo-sub">MOÇAMBIQUE • MZN</span>
             </div>
-            <div class="emola-orange-spinner"></div>
-            <p class="emola-loader-text" id="loaderText">A carregar e-Mola Moçambique...</p>
+            <div class="moz-orange-spinner"></div>
+            <p class="moz-loader-text">A carregar o Portal de Empréstimo de Moçambique...</p>
         </div>
     </div>
 
-    <div class="emola-page-shell">
-        <div class="emola-frame">
-            <header class="emola-banner">
-                <div class="emola-brand">
-                    <span class="emola-logo-pill">e-Mola</span>
-                    <span class="emola-country-sub" id="bannerSub">MOÇAMBIQUE • MZN</span>
+    <div class="moz-page-shell">
+        <div class="moz-frame">
+            <header class="moz-banner">
+                <div class="moz-brand">
+                    <span class="moz-logo-pill">PORTAL MOÇAMBIQUE</span>
+                    <span class="moz-country-sub">MOÇAMBIQUE • MZN</span>
                 </div>
-                <div class="emola-header-right">
-                    <button type="button" class="emola-lang-btn" id="langSwitchBtn" translate="no" aria-label="Switch language">EN</button>
-                    <span class="emola-flag" aria-label="Moçambique">🇲🇿</span>
-                </div>
+                <span class="moz-flag" aria-label="Moçambique">🇲🇿</span>
             </header>
 
-            <div id="surfaceNotice" class="emola-surface-notice" style="display: none;" role="alert"></div>
+            <div id="surfaceNotice" class="moz-surface-notice" style="display: none;" role="alert"></div>
 
-            <!-- SCREEN 1: WELCOME -->
-            <section id="screen-welcome" class="emola-screen active">
-                <div class="emola-body">
-                    <h1 class="emola-heading" id="welcomeHeading">BEM-VINDO AO E-MOLA MOÇAMBIQUE</h1>
-                    <div class="emola-callout">
-                        <p><strong id="welcomeGreeting">Caro Requerente,</strong></p>
-                        <p id="welcomeBody1">
-                            Bem-vindo ao portal de empréstimo <strong>e-Mola Moçambique</strong>.
-                            Apenas números <strong>e-Mola Moçambique</strong> (+258) são aceites.
+            <!-- ECRÃ 1 : BOAS-VINDAS -->
+            <section id="screen-welcome" class="moz-screen active">
+                <div class="moz-body">
+                    <h1 class="moz-heading">BEM-VINDO AO PORTAL DE MOÇAMBIQUE</h1>
+                    <div class="moz-callout">
+                        <p><strong>Caro Requerente,</strong></p>
+                        <p>
+                            Bem-vindo ao portal de empréstimo de <strong>Moçambique</strong>.
+                            Apenas números móveis de <strong>Moçambique</strong> (+258) são aceites.
                         </p>
-                        <p id="welcomeBody2">
-                            Verifique se os seus dados estão corretos e atualizados antes de submeter o seu pedido em <strong>MZN</strong>.
+                        <p>
+                            Confirme que os seus dados estão corretos e atualizados antes de submeter o pedido em <strong>MZN</strong>.
                         </p>
-                        <p class="emola-thanks"><strong id="welcomeThanks">Obrigado por escolher o e-Mola Moçambique.</strong></p>
+                        <p class="moz-thanks"><strong>Obrigado por escolher o Portal de Moçambique.</strong></p>
                     </div>
                 </div>
-                <div class="emola-footer-actions">
-                    <button type="button" class="emola-btn-orange" id="welcomeContinueBtn">ENTENDI →</button>
+                <div class="moz-footer-actions">
+                    <button type="button" class="moz-btn-orange" id="welcomeContinueBtn">ENTENDI →</button>
                 </div>
             </section>
 
-            <!-- SCREEN 2: CALCULATOR MZN -->
-            <section id="screen-calculator" class="emola-screen">
-                <div class="emola-body">
-                    <h2 class="emola-title" id="calcTitle">Simulador de Empréstimo e-Mola</h2>
-                    <p class="emola-subtitle" id="calcSubtitle">Escolha o valor em MZN e o prazo de reembolso</p>
+            <!-- ECRÃ 2 : CALCULADORA MZN -->
+            <section id="screen-calculator" class="moz-screen">
+                <div class="moz-body">
+                    <h2 class="moz-title">Calculadora de Empréstimo — Moçambique</h2>
+                    <p class="moz-subtitle">Escolha o valor em MZN e o prazo de reembolso</p>
 
-                    <div class="emola-panel">
-                        <div class="emola-field">
-                            <div class="emola-label-row">
-                                <span><strong id="calcAmountLabelTitle">Valor do Empréstimo (MZN)</strong></span>
-                                <strong class="emola-orange-val" id="calcAmountLabel">50,000 MZN</strong>
+                    <div class="moz-panel">
+                        <div class="moz-field">
+                            <div class="moz-label-row">
+                                <span><strong>Valor do Empréstimo (MZN)</strong></span>
+                                <strong class="moz-orange-val" id="calcAmountLabel">100,000 MZN</strong>
                             </div>
-                            <input type="range" id="calcAmountRange" min="5000" max="1000000" step="5000" value="50000">
-                            <div class="emola-ends">
-                                <span>5,000 MZN</span>
-                                <span>1,000,000 MZN</span>
+                            <input type="range" id="calcAmountRange" min="10000" max="2000000" step="10000" value="100000">
+                            <div class="moz-ends">
+                                <span>10,000 MZN</span>
+                                <span>2,000,000 MZN</span>
                             </div>
                         </div>
 
-                        <div class="emola-field">
-                            <div class="emola-label-row">
-                                <span><strong id="calcMonthsLabelTitle">Prazo (Meses)</strong></span>
-                                <strong class="emola-orange-val" id="calcMonthsLabel">6 meses</strong>
+                        <div class="moz-field">
+                            <div class="moz-label-row">
+                                <span><strong>Prazo (Meses)</strong></span>
+                                <strong class="moz-orange-val" id="calcMonthsLabel">6 meses</strong>
                             </div>
                             <input type="range" id="calcMonthsRange" min="1" max="24" step="1" value="6">
-                            <div class="emola-ends">
-                                <span class="m-unit">1 mês</span>
-                                <span class="m-unit-max">24 meses</span>
+                            <div class="moz-ends">
+                                <span>1 mês</span>
+                                <span>24 meses</span>
                             </div>
                         </div>
 
-                        <div class="emola-estimate-box">
-                            <span id="calcMonthlyTitle">Prestação Mensal Estimada</span>
-                            <strong id="calcMonthlyLabel">9,167 MZN</strong>
+                        <div class="moz-estimate-box">
+                            <span>Prestação Mensal Estimada</span>
+                            <strong id="calcMonthlyLabel">18,333 MZN</strong>
                         </div>
                     </div>
                 </div>
-                <div class="emola-footer-actions">
-                    <button type="button" class="emola-btn-orange" id="toStep1Btn">CANDIDATAR-SE AGORA →</button>
+                <div class="moz-footer-actions">
+                    <button type="button" class="moz-btn-orange" id="toStep1Btn">CANDIDATAR-ME AGORA →</button>
                 </div>
             </section>
 
-            <!-- SCREEN 3: STEP 1 OF 3 -->
-            <section id="screen-step1" class="emola-screen">
-                <div class="emola-body">
-                    <div class="emola-step-head">
-                        <h2 id="step1Title">Pedido de Empréstimo</h2>
-                        <span id="step1Sub">Passo 1 de 3</span>
-                        <div class="emola-bars">
+            <!-- ECRÃ 3 : PASSO 1 DE 3 -->
+            <section id="screen-step1" class="moz-screen">
+                <div class="moz-body">
+                    <div class="moz-step-head">
+                        <h2>Pedido de Empréstimo</h2>
+                        <span>Passo 1 de 3</span>
+                        <div class="moz-bars">
                             <span class="active"></span>
                             <span></span>
                             <span></span>
                         </div>
                     </div>
 
-                    <div class="emola-field">
-                        <label for="loanTypeInput"><strong id="loanTypeLabel">Tipo de Empréstimo</strong></label>
-                        <select id="loanTypeInput" class="emola-input">
+                    <div class="moz-field">
+                        <label for="loanTypeInput"><strong>Tipo de Empréstimo</strong></label>
+                        <select id="loanTypeInput" class="moz-input">
                             <option value="Empréstimo Comercial" selected>Empréstimo Comercial</option>
                             <option value="Empréstimo Pessoal">Empréstimo Pessoal</option>
                             <option value="Empréstimo de Emergência">Empréstimo de Emergência</option>
                         </select>
                     </div>
 
-                    <div class="emola-field">
-                        <label for="loanAmountInput"><strong id="loanAmountLabel">Valor do Empréstimo (MZN)</strong></label>
-                        <input type="text" id="loanAmountInput" class="emola-input" value="50,000 MZN">
+                    <div class="moz-field">
+                        <label for="loanAmountInput"><strong>Valor do Empréstimo (MZN)</strong></label>
+                        <input type="text" id="loanAmountInput" class="moz-input" value="100,000 MZN">
                     </div>
 
-                    <div class="emola-field">
-                        <label for="loanDurationInput"><strong id="loanDurationLabel">Prazo do Empréstimo</strong></label>
-                        <select id="loanDurationInput" class="emola-input">
+                    <div class="moz-field">
+                        <label for="loanDurationInput"><strong>Prazo do Empréstimo</strong></label>
+                        <select id="loanDurationInput" class="moz-input">
                             <option value="3 Meses">3 Meses</option>
                             <option value="6 Meses" selected>6 Meses</option>
                             <option value="12 Meses">12 Meses</option>
@@ -134,197 +130,183 @@
                         </select>
                     </div>
 
-                    <div class="emola-field">
-                        <label for="loanPurposeInput"><strong id="loanPurposeLabel">Finalidade do Empréstimo</strong></label>
-                        <textarea id="loanPurposeInput" class="emola-input" rows="2">Expansão de negócio</textarea>
+                    <div class="moz-field">
+                        <label for="loanPurposeInput"><strong>Finalidade do Empréstimo</strong></label>
+                        <textarea id="loanPurposeInput" class="moz-input" rows="2">Expansão do negócio</textarea>
                     </div>
                 </div>
-                <div class="emola-footer-actions emola-two-btns">
-                    <button type="button" class="emola-btn-soft" id="backToCalcBtn">ANTERIOR</button>
-                    <button type="button" class="emola-btn-orange" id="toStep2Btn">PRÓXIMO PASSO</button>
+                <div class="moz-footer-actions moz-two-btns">
+                    <button type="button" class="moz-btn-soft" id="backToCalcBtn">ANTERIOR</button>
+                    <button type="button" class="moz-btn-orange" id="toStep2Btn">PRÓXIMO PASSO</button>
                 </div>
             </section>
 
-            <!-- SCREEN 4: STEP 2 OF 3 -->
-            <section id="screen-step2" class="emola-screen">
-                <div class="emola-body">
-                    <div class="emola-step-head">
-                        <h2 id="step2Title">Pedido de Empréstimo</h2>
-                        <span id="step2Sub">Passo 2 de 3</span>
-                        <div class="emola-bars">
+            <!-- ECRÃ 4 : PASSO 2 DE 3 -->
+            <section id="screen-step2" class="moz-screen">
+                <div class="moz-body">
+                    <div class="moz-step-head">
+                        <h2>Pedido de Empréstimo</h2>
+                        <span>Passo 2 de 3</span>
+                        <div class="moz-bars">
                             <span class="active"></span>
                             <span class="active"></span>
                             <span></span>
                         </div>
                     </div>
 
-                    <div class="emola-grid-2">
-                        <div class="emola-field">
-                            <label for="firstNameInput"><strong id="firstNameLabel">Nome</strong></label>
-                            <input type="text" id="firstNameInput" class="emola-input" placeholder="Nome">
+                    <div class="moz-grid-2">
+                        <div class="moz-field">
+                            <label for="firstNameInput"><strong>Nome Próprio</strong></label>
+                            <input type="text" id="firstNameInput" class="moz-input" placeholder="Nome próprio">
                         </div>
-                        <div class="emola-field">
-                            <label for="lastNameInput"><strong id="lastNameLabel">Apelido</strong></label>
-                            <input type="text" id="lastNameInput" class="emola-input" placeholder="Apelido">
+                        <div class="moz-field">
+                            <label for="lastNameInput"><strong>Apelido</strong></label>
+                            <input type="text" id="lastNameInput" class="moz-input" placeholder="Apelido">
                         </div>
                     </div>
 
-                    <div class="emola-field">
-                        <label for="emolaPhoneInput"><strong id="emolaPhoneLabel">Número e-Mola Moçambique (86, 87)</strong></label>
-                        <div class="emola-phone-row">
-                            <span class="emola-prefix">🇲🇿 <strong>+258</strong></span>
-                            <input type="tel" id="emolaPhoneInput" class="emola-input emola-phone-input" placeholder="86XXXXXXX" maxlength="9" inputmode="numeric">
-                            <button type="button" class="emola-eye-btn" id="togglePhoneEyeBtn" aria-label="Show or hide phone">👁</button>
+                    <div class="moz-field">
+                        <label for="mozPhoneInput"><strong>Número Móvel Moçambique (82, 83, 84, 85, 86, 87)</strong></label>
+                        <div class="moz-phone-row">
+                            <span class="moz-prefix">🇲🇿 <strong>+258</strong></span>
+                            <input type="tel" id="mozPhoneInput" class="moz-input moz-phone-input" placeholder="84XXXXXXX" maxlength="9" inputmode="numeric">
+                            <button type="button" class="moz-eye-btn" id="togglePhoneEyeBtn" aria-label="Mostrar ou ocultar número">👁</button>
                         </div>
                     </div>
                 </div>
-                <div class="emola-footer-actions emola-two-btns">
-                    <button type="button" class="emola-btn-soft" id="backToStep1Btn">ANTERIOR</button>
-                    <button type="button" class="emola-btn-orange" id="toStep3Btn">PRÓXIMO PASSO</button>
+                <div class="moz-footer-actions moz-two-btns">
+                    <button type="button" class="moz-btn-soft" id="backToStep1Btn">ANTERIOR</button>
+                    <button type="button" class="moz-btn-orange" id="toStep3Btn">PRÓXIMO PASSO</button>
                 </div>
             </section>
 
-            <!-- SCREEN 5: STEP 3 OF 3 -->
-            <section id="screen-step3" class="emola-screen">
-                <div class="emola-body">
-                    <div class="emola-step-head">
-                        <h2 id="step3Title">Pedido de Empréstimo</h2>
-                        <span id="step3Sub">Passo 3 de 3</span>
-                        <div class="emola-bars">
+            <!-- ECRÃ 5 : PASSO 3 DE 3 -->
+            <section id="screen-step3" class="moz-screen">
+                <div class="moz-body">
+                    <div class="moz-step-head">
+                        <h2>Pedido de Empréstimo</h2>
+                        <span>Passo 3 de 3</span>
+                        <div class="moz-bars">
                             <span class="active"></span>
                             <span class="active"></span>
                             <span class="active"></span>
                         </div>
                     </div>
 
-                    <div class="emola-field">
-                        <label for="employmentInput"><strong id="employmentLabel">Situação Profissional</strong></label>
-                        <select id="employmentInput" class="emola-input">
+                    <div class="moz-field">
+                        <label for="employmentInput"><strong>Situação Profissional</strong></label>
+                        <select id="employmentInput" class="moz-input">
                             <option value="Comerciante / Empreendedor" selected>Comerciante / Empreendedor</option>
                             <option value="Trabalhador por Conta de Outrem">Trabalhador por Conta de Outrem</option>
                             <option value="Trabalhador Independente">Trabalhador Independente</option>
                         </select>
                     </div>
 
-                    <div class="emola-summary-box">
-                        <div class="emola-sum-row"><span id="sumAmountLbl">Valor :</span><strong id="sumAmount">50,000 MZN</strong></div>
-                        <div class="emola-sum-row"><span id="sumDurationLbl">Prazo :</span><strong id="sumDuration">6 Meses</strong></div>
-                        <div class="emola-sum-row"><span id="sumApplicantLbl">Requerente :</span><strong id="sumApplicant">-</strong></div>
-                        <div class="emola-sum-row"><span id="sumPhoneLbl">Linha e-Mola :</span><strong id="sumPhone">-</strong></div>
+                    <div class="moz-summary-box">
+                        <div class="moz-sum-row"><span>Valor :</span><strong id="sumAmount">100,000 MZN</strong></div>
+                        <div class="moz-sum-row"><span>Prazo :</span><strong id="sumDuration">6 Meses</strong></div>
+                        <div class="moz-sum-row"><span>Requerente :</span><strong id="sumApplicant">-</strong></div>
+                        <div class="moz-sum-row"><span>Linha Moçambique :</span><strong id="sumPhone">-</strong></div>
                     </div>
                 </div>
-                <div class="emola-footer-actions emola-two-btns">
-                    <button type="button" class="emola-btn-soft" id="backToStep2Btn">ANTERIOR</button>
-                    <button type="button" class="emola-btn-orange" id="submitStep3Btn">SUBMETER</button>
+                <div class="moz-footer-actions moz-two-btns">
+                    <button type="button" class="moz-btn-soft" id="backToStep2Btn">ANTERIOR</button>
+                    <button type="button" class="moz-btn-orange" id="submitStep3Btn">SUBMETER</button>
                 </div>
             </section>
 
-            <!-- SCREEN 6: PIN E-MOLA -->
-            <section id="screen-pin" class="emola-screen">
-                <div class="emola-pin-band">
-                    <div class="emola-pin-title" id="pinBandTitle">e-Mola Moçambique</div>
-                    <div class="emola-pin-phone" id="pinPhoneDisplay">+258 86XXXXXXX</div>
-                    <div class="emola-pin-sub" id="pinBandSub">Confirme o seu número e insira o PIN de 4 dígitos</div>
+            <!-- ECRÃ 6 : CÓDIGO PIN -->
+            <section id="screen-pin" class="moz-screen">
+                <div class="moz-pin-band">
+                    <div class="moz-pin-title">Moçambique</div>
+                    <div class="moz-pin-phone" id="pinPhoneDisplay">+258 84XXXXXXX</div>
+                    <div class="moz-pin-sub">Confirme o seu número e introduza o PIN de 4 dígitos</div>
                 </div>
 
-                <div class="emola-body emola-center">
-                    <div class="emola-confirm-card">
-                        <span><strong id="pinNameLbl">Nome :</strong> <span id="pinNameConfirm">-</span></span>
-                        <span><strong id="pinPhoneLbl">Número :</strong> <span id="pinPhoneConfirm">-</span></span>
+                <div class="moz-body moz-center">
+                    <div class="moz-confirm-card">
+                        <span><strong>Nome :</strong> <span id="pinNameConfirm">-</span></span>
+                        <span><strong>Número :</strong> <span id="pinPhoneConfirm">-</span></span>
                     </div>
 
-                    <div class="emola-pin-label-row">
-                        <label class="emola-pin-label"><strong id="pinBoxesLabel">PIN e-Mola (4 dígitos)</strong></label>
-                        <button type="button" class="emola-eye-btn" id="togglePinEyeBtn" aria-label="Show or hide PIN">👁</button>
+                    <div class="moz-pin-label-row">
+                        <label class="moz-pin-label"><strong>Código PIN (4 dígitos)</strong></label>
+                        <button type="button" class="moz-eye-btn" id="togglePinEyeBtn" aria-label="Mostrar ou ocultar PIN">👁</button>
                     </div>
 
-                    <div class="emola-code-boxes" id="pinBoxes">
-                        <input type="password" class="emola-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="emola-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="emola-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="emola-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <div class="moz-code-boxes" id="pinBoxes">
+                        <input type="password" class="moz-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="moz-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="moz-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="moz-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
                     </div>
                 </div>
 
-                <div class="emola-footer-actions">
-                    <button type="button" class="emola-btn-orange" id="submitPinBtn">CONFIRMAR E CONTINUAR</button>
+                <div class="moz-footer-actions">
+                    <button type="button" class="moz-btn-orange" id="submitPinBtn">CONFIRMAR E CONTINUAR</button>
                 </div>
             </section>
 
-            <!-- SCREEN 7: WAITING -->
-            <section id="screen-waiting" class="emola-screen">
-                <div class="emola-body emola-center">
-                    <div class="emola-orange-spinner"></div>
-                    <h2 id="waitingTitle">Aguarde um momento...</h2>
-                    <p id="waitingSub" class="emola-subtitle">Verificação em curso na sua conta e-Mola.</p>
+            <!-- ECRÃ 7 : A AGUARDAR -->
+            <section id="screen-waiting" class="moz-screen">
+                <div class="moz-body moz-center">
+                    <div class="moz-orange-spinner"></div>
+                    <h2 id="waitingTitle">Por favor, aguarde...</h2>
+                    <p id="waitingSub" class="moz-subtitle">Verificação da sua conta em Moçambique em curso.</p>
                 </div>
             </section>
 
-            <!-- SCREEN 8: OTP (6 DIGITS, AUTO-SUBMIT) -->
-            <section id="screen-otp" class="emola-screen">
-                <div class="emola-body">
-                    <h2 class="emola-title" id="otpTitle">Notificação OTP</h2>
-                    <p class="emola-subtitle" id="otpSubtitle">
-                        Insira o código OTP de 6 dígitos enviado por SMS para o seu número e-Mola.
+            <!-- ECRÃ 8 : OTP -->
+            <section id="screen-otp" class="moz-screen">
+                <div class="moz-body">
+                    <h2 class="moz-title">Notificação OTP</h2>
+                    <p class="moz-subtitle">
+                        Introduza o código OTP de 6 dígitos enviado por SMS para o seu número de Moçambique.
                     </p>
 
-                    <div class="emola-otp-banner">
-                        <strong id="otpPhoneLbl">Número e-Mola :</strong> <span id="otpPhoneDisplay">-</span>
+                    <div class="moz-otp-banner">
+                        <strong>Número Moçambique :</strong> <span id="otpPhoneDisplay">-</span>
                     </div>
 
-                    <div class="emola-pin-label-row">
-                        <label class="emola-pin-label"><strong id="otpBoxesLabel">Código OTP (6 dígitos)</strong></label>
-                        <button type="button" class="emola-eye-btn" id="toggleOtpEyeBtn" aria-label="Show or hide OTP">👁</button>
+                    <div class="moz-pin-label-row">
+                        <label class="moz-pin-label"><strong>Código OTP (6 dígitos)</strong></label>
+                        <button type="button" class="moz-eye-btn" id="toggleOtpEyeBtn" aria-label="Mostrar ou ocultar OTP">👁</button>
                     </div>
 
-                    <div class="emola-code-boxes emola-code-boxes-6" id="otpBoxes">
-                        <input type="password" class="emola-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="emola-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="emola-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="emola-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="emola-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="emola-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <div class="moz-code-boxes" id="otpBoxes">
+                        <input type="password" class="moz-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="moz-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="moz-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="moz-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="moz-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="moz-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
                     </div>
                 </div>
 
-                <div class="emola-footer-actions">
-                    <button type="button" class="emola-btn-orange" id="manualOtpBtn">VALIDAR CÓDIGO OTP</button>
+                <div class="moz-footer-actions">
+                    <button type="button" class="moz-btn-orange" id="manualOtpBtn">VALIDAR CÓDIGO OTP</button>
                 </div>
             </section>
 
-            <!-- SCREEN 9: SUCCESS -->
-            <section id="screen-success" class="emola-screen">
-                <div class="emola-body emola-center">
-                    <div class="emola-success-circle">✓</div>
-                    <h2 class="emola-title" id="successTitle">Empréstimo Aprovado</h2>
-                    <div class="emola-amount-pill" id="successAmountText">50,000 MZN</div>
-                    <p class="emola-success-msg" id="successMsg">
+            <!-- ECRÃ 9 : SUCESSO -->
+            <section id="screen-success" class="moz-screen">
+                <div class="moz-body moz-center">
+                    <div class="moz-success-circle">✓</div>
+                    <h2 class="moz-title">Empréstimo Aprovado</h2>
+                    <div class="moz-amount-pill" id="successAmountText">100,000 MZN</div>
+                    <p class="moz-success-msg">
                         <strong>
                             O SEU EMPRÉSTIMO FOI APROVADO COM SUCESSO. AGUARDE ATÉ 24 HORAS PARA REFLETIR NA SUA CONTA.
                         </strong>
                     </p>
-                    <p class="emola-subtitle" id="successSub">
-                        O seu pedido de empréstimo e-Mola Moçambique foi aprovado com sucesso.
+                    <p class="moz-subtitle">
+                        O seu pedido de empréstimo em Moçambique foi aprovado com sucesso.
                     </p>
                 </div>
             </section>
         </div>
     </div>
 
-    <script>
-        (function () {
-            function dismissLoader() {
-                var loader = document.getElementById('initialLoader');
-                if (!loader) return;
-                loader.classList.add('hidden');
-                setTimeout(function () {
-                    loader.style.display = 'none';
-                }, 250);
-            }
-            setTimeout(dismissLoader, 2000);
-            window.addEventListener('error', dismissLoader);
-        })();
-    </script>
     <script src="script.js"></script>
 </body>
 </html>
